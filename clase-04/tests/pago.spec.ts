@@ -48,7 +48,7 @@ test('PAGO-01: confirma la compra y muestra una orden MM- dinámica', async ({ p
   await expect(confirmacion).toContainText(/Orden\s+MM-\d+\b/);
 });
 
-test('PAGO-0X: rechaza el CVV de dos dígitos y permanece en checkout', async ({ page }) => {
+test('PAGO-02: rechaza el CVV de dos dígitos y permanece en checkout', async ({ page }) => {
   await completarCheckout(page, '12');
   await page.getByRole('button', { name: 'Confirmar compra', exact: true }).click();
 
@@ -61,3 +61,4 @@ test('PAGO-0X: rechaza el CVV de dos dígitos y permanece en checkout', async ({
   await expect(page.getByRole('button', { name: 'Confirmar compra', exact: true })).toBeVisible();
   await expect(page.getByRole('status')).toHaveCount(0);
 });
+// Estos casos cubren la confirmación de compra y la validación del CVV.
